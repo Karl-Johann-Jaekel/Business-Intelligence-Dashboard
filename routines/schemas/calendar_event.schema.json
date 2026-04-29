@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CalendarEvent",
+  "description": "Expected structure for a Google Calendar event created by the market_events_monday routine.",
+  "type": "object",
+  "required": ["summary", "start", "end", "colorId"],
+  "properties": {
+    "calendarId": {
+      "type": "string",
+      "description": "From env var GOOGLE_CALENDAR_ID"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Event title. Must be prefixed with [EARNINGS], [DIVIDEND EX], [FED], [ECB], [CPI], or [NFP].",
+      "examples": [
+        "[EARNINGS] MSFT — Microsoft Corp.",
+        "[DIVIDEND EX] O — $0.264 USD per share",
+        "[FED] FOMC Rate Decision"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable event details with estimates, amounts, or context."
+    },
+    "start": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 datetime in UTC. Earnings: 14:30Z. Ex-div: 09:00Z. Macro: actual release time."
+    },
+    "end": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 datetime in UTC. Always start + 1 hour."
+    },
+    "colorId": {
+      "type": "string",
+      "enum": ["2", "6", "11"],
+      "description": "2 = sage/green (dividends), 6 = tangerine/orange (earnings), 11 = tomato/red (macro)"
+    }
+  }
+}

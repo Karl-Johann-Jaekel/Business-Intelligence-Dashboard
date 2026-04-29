@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-slate-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-soft;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-border rounded-xl shadow-card;
+  }
+
+  .card-hover {
+    @apply hover:border-brand/50 hover:bg-bg-hover transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-glow text-white font-medium px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-hover hover:bg-border text-slate-200 font-medium px-4 py-2 rounded-lg transition-colors;
+  }
+
+  .btn-danger {
+    @apply bg-down/20 hover:bg-down/30 text-down border border-down/30 font-medium px-3 py-1.5 rounded-lg transition-colors text-sm;
+  }
+
+  .input {
+    @apply bg-bg border border-border rounded-lg px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-brand transition-colors w-full;
+  }
+
+  .label {
+    @apply text-xs uppercase tracking-wider text-slate-400 font-medium;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+
+  .badge-up { @apply bg-up/15 text-up; }
+  .badge-down { @apply bg-down/15 text-down; }
+  .badge-warn { @apply bg-warn/15 text-warn; }
+  .badge-brand { @apply bg-brand/15 text-brand-glow; }
+  .badge-neutral { @apply bg-slate-500/15 text-slate-400; }
+}
+
+/* Smooth fade-in for route changes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 220ms ease-out;
+}
+
+/* Subtle pulse for live-Indicator */
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+
+.live-dot {
+  animation: livePulse 2s ease-in-out infinite;
+}

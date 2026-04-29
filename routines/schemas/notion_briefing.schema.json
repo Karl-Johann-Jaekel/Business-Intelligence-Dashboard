@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NotionDividendBriefing",
+  "description": "Expected page structure for the Dividend Intelligence Briefing created by the dividend_briefing_daily routine.",
+  "type": "object",
+  "required": ["title", "sections"],
+  "properties": {
+    "parentPageId": {
+      "type": "string",
+      "description": "From env var NOTION_BRIEFING_PARENT_PAGE_ID (32-char hex Notion page ID)."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^Dividend Intelligence Briefing — \\d{4}-\\d{2}-\\d{2}$",
+      "description": "Page title including the ISO date of the briefing.",
+      "examples": ["Dividend Intelligence Briefing — 2026-04-28"]
+    },
+    "sections": {
+      "type": "array",
+      "description": "Ordered list of page sections.",
+      "items": {
+        "type": "object",
+        "required": ["heading", "type"],
+        "properties": {
+          "heading": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["table", "bulleted_list", "paragraph", "numbered_list"]
+          }
+        }
+      },
+      "minItems": 5,
+      "examples": [
+        [
+          { "heading": "Portfolio Summary", "type": "table" },
+          { "heading": "Upcoming Ex-Dividend Dates (next 30 days)", "type": "bulleted_list" },
+          { "heading": "Notable Yield Changes", "type": "paragraph" },
+          { "heading": "Macro Rate Context", "type": "paragraph" },
+          { "heading": "Recommended Actions", "type": "numbered_list" },
+          { "heading": "Data Sources & Timestamp", "type": "paragraph" }
+        ]
+      ]
+    }
+  }
+}

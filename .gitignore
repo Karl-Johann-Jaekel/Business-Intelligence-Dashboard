@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Third-party template copied during bootstrapping — not part of this project
+free-react-tailwind-admin-dashboard-main/
+
+# Nested duplicate project artefact from ZIP extract
+stockmarked_ai/
+
+# Claude Code local files (settings, session locks — never commit)
+.claude/
+
+# Claude Code Routine outputs (generated at runtime)
+routines/__pycache__/
+routines/output/
+routines/data/live_*.json
